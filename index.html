@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExpenseFlow — Smart Expense Tracker</title>
+  <meta name="description" content="Visualize and track your expenses beautifully with ExpenseFlow — interactive charts, category breakdowns, and monthly trends." />
+  <!-- ✅ Content-Security-Policy: blocks eval(), inline event handlers, and data: URI scripts -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient background orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="bg-orb orb-4"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <span>ExpenseFlow</span>
+      </div>
+      <nav class="header-nav">
+        <span class="nav-badge">Dashboard</span>
+        <button class="btn-add" id="btnAddExpense">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Expense
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Key metrics">
+      <div class="kpi-card" id="kpiTotal">
+        <div class="kpi-icon kpi-icon--purple">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </div>
+        <div class="kpi-info">
+          <span class="kpi-label">Total Spent</span>
+          <span class="kpi-value" id="kpiTotalVal">$0</span>
+        </div>
+        <div class="kpi-trend kpi-trend--up" id="kpiTotalTrend">↑ 12.4%</div>
+      </div>
+      <div class="kpi-card" id="kpiMonth">
+        <div class="kpi-icon kpi-icon--cyan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="kpi-info">
+          <span class="kpi-label">This Month</span>
+          <span class="kpi-value" id="kpiMonthVal">$0</span>
+        </div>
+        <div class="kpi-trend kpi-trend--down" id="kpiMonthTrend">↓ 3.1%</div>
+      </div>
+      <div class="kpi-card" id="kpiAvg">
+        <div class="kpi-icon kpi-icon--green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div class="kpi-info">
+          <span class="kpi-label">Daily Average</span>
+          <span class="kpi-value" id="kpiAvgVal">$0</span>
+        </div>
+        <div class="kpi-trend kpi-trend--up" id="kpiAvgTrend">↑ 5.7%</div>
+      </div>
+      <div class="kpi-card" id="kpiTop">
+        <div class="kpi-icon kpi-icon--orange">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="kpi-info">
+          <span class="kpi-label">Top Category</span>
+          <span class="kpi-value kpi-value--sm" id="kpiTopVal">—</span>
+        </div>
+        <div class="kpi-trend kpi-trend--neutral" id="kpiTopTrend">Highest spend</div>
+      </div>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="charts-row" aria-label="Expense charts">
+
+      <!-- Bar Chart -->
+      <div class="chart-card chart-card--wide">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Monthly Expenses</h2>
+            <p class="chart-subtitle">Spending overview for the past 6 months</p>
+          </div>
+          <div class="chart-controls">
+            <button class="ctrl-btn ctrl-btn--active" id="ctrlBar6m" data-range="6">6M</button>
+            <button class="ctrl-btn" id="ctrlBar12m" data-range="12">12M</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="barChart" aria-label="Monthly expense bar chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Donut Chart -->
+      <div class="chart-card chart-card--narrow">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">By Category</h2>
+            <p class="chart-subtitle">Breakdown of spending</p>
+          </div>
+        </div>
+        <div class="chart-wrap chart-wrap--donut">
+          <canvas id="donutChart" aria-label="Expense category donut chart"></canvas>
+          <div class="donut-center" id="donutCenter">
+            <span class="donut-total" id="donutTotal">$0</span>
+            <span class="donut-label">Total</span>
+          </div>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+
+    </section>
+
+    <!-- Line Chart + Recent Transactions -->
+    <section class="bottom-row" aria-label="Trend and transactions">
+
+      <!-- Line Chart -->
+      <div class="chart-card chart-card--line">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Daily Spending Trend</h2>
+            <p class="chart-subtitle">Last 30 days — hover for details</p>
+          </div>
+          <div class="trend-badge" id="trendBadge">
+            <span id="trendText">Trending up</span>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="lineChart" aria-label="Daily spending trend line chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="chart-card chart-card--transactions">
+        <div class="chart-header">
+          <h2 class="chart-title">Recent Transactions</h2>
+          <button class="view-all-btn" id="viewAllBtn">View All</button>
+        </div>
+        <div class="transactions-list" id="transactionsList"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Privacy / PII footer -->
+  <footer class="privacy-footer" role="contentinfo">
+    <div class="privacy-inner">
+      <span class="privacy-icon">🔒</span>
+      <span class="privacy-text">All data is stored <strong>locally</strong> in your browser only. No data is sent to any server.</span>
+      <button class="btn-clear-data" id="btnClearData" aria-label="Clear all locally stored expense data">Clear All Data</button>
+    </div>
+  </footer>
+
+  <!-- Add Expense Modal -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Add New Expense</h2>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form class="modal-form" id="expenseForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="expName">Description</label>
+          <!-- maxlength prevents excessive PII storage; autocomplete=off discourages browser autofill of sensitive data -->
+          <input class="form-input" type="text" id="expName" placeholder="e.g. Grocery shopping" required maxlength="80" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="expAmount">Amount ($)</label>
+            <input class="form-input" type="number" id="expAmount" placeholder="0.00" min="0.01" max="999999" step="0.01" required autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="expDate">Date</label>
+            <input class="form-input" type="date" id="expDate" required autocomplete="off" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <div class="category-grid" id="categoryGrid"></div>
+        </div>
+        <button class="btn-submit" type="submit" id="btnSubmit">Add Expense</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
